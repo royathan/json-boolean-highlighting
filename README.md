@@ -87,17 +87,30 @@ If you switch between light and dark themes and want different colors for each, 
 }
 ```
 
-## Examples
+## Development
+
+### Examples
 
 Sample files are included in [examples/](./examples):
 
 - [examples/example.jsonc](./examples/example.jsonc) — standalone JSONC with booleans, arrays, boolean-named keys, strings, and comments
-- [examples/example.md](./examples/example.md) — Markdown document with a fenced ```` ```jsonc ```` block
+- [examples/example.md](./examples/example.md) — Markdown document with a fenced ```` ```jsonc ```` block and inline boolean code spans
 
-## Build & Install Locally
+### Build & Install Locally
 
 ```bash
 npm test
 npm run package
 code --install-extension json-boolean-highlighting-0.1.0.vsix
 ```
+
+### Publishing to the VS Code Marketplace
+
+First-time setup requires a Marketplace publisher (`royathan`) and an Azure DevOps PAT with the **Marketplace → Manage** scope:
+
+```bash
+npx @vscode/vsce login royathan
+npx @vscode/vsce publish
+```
+
+For future updates, run `npx @vscode/vsce publish patch` (or `minor` / `major`) to bump `package.json`, create a git commit + tag, and publish in one command (then `git push --follow-tags`).
