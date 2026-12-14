@@ -1,0 +1,36 @@
+{
+  "scopeName": "markdown.inline.booleans.injection",
+  "injectionSelector": "L:text.html.markdown - (markup.fenced_code, markup.raw.block, meta.embedded)",
+  "patterns": [
+    {
+      "match": "(?<!`)(`)(true)(`)(?!`)",
+      "name": "markup.inline.raw.string.markdown",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.raw.markdown"
+        },
+        "2": {
+          "name": "markup.inline.raw.string.markdown.boolean.true"
+        },
+        "3": {
+          "name": "punctuation.definition.raw.markdown"
+        }
+      }
+    },
+    {
+      "match": "(?<!`)(`)(false)(`)(?!`)",
+      "name": "markup.inline.raw.string.markdown",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.raw.markdown"
+        },
+        "2": {
+          "name": "markup.inline.raw.string.markdown.boolean.false"
+        },
+        "3": {
+          "name": "punctuation.definition.raw.markdown"
+        }
+      }
+    }
+  ]
+}

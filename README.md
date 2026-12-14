@@ -9,10 +9,11 @@ VS Code's built-in JSON grammar assigns `true`, `false`, and `null` the same Tex
 
 ## Where it works
 
-Works out of the box in both **standalone files** and **Markdown code blocks**:
+Works out of the box in both **standalone files** and **Markdown**:
 
 - Standalone `.json`, `.jsonc`, `.jsonl`, and `.code-snippets` files
-- Markdown fenced ```` ```json ````, ```` ```jsonc ````, and ```` ```jsonl ```` code blocks (without touching surrounding Markdown prose)
+- Markdown fenced ```` ```json ````, ```` ```jsonc ````, and ```` ```jsonl ```` code blocks
+- Markdown inline code spans containing `` `true` `` or `` `false` `` (enabled by default; toggleable via `jsonBooleanHighlighting.highlightMarkdownInlineCode`), while plain prose words stay untouched
 
 ## Screenshots
 
@@ -20,18 +21,19 @@ Works out of the box in both **standalone files** and **Markdown code blocks**:
 
 ![Standalone JSONC example](./images/jsonc-example.png)
 
-### Markdown fenced JSON / JSONC blocks
+### Markdown fenced JSON / JSONC blocks & inline code
 
-![Markdown fenced JSONC example](./images/markdown-example.png)
+![Markdown fenced JSONC and inline code example](./images/markdown-example.png)
 
 ## Configuration
 
-Customize the colors directly in VS Code Settings (`settings.json`):
+Customize the colors and behavior directly in VS Code Settings (`settings.json`):
 
 ```jsonc
 {
   "jsonBooleanHighlighting.trueColor": "#70bf56",
-  "jsonBooleanHighlighting.falseColor": "#f06b73"
+  "jsonBooleanHighlighting.falseColor": "#f06b73",
+  "jsonBooleanHighlighting.highlightMarkdownInlineCode": true
 }
 ```
 
@@ -39,6 +41,7 @@ Customize the colors directly in VS Code Settings (`settings.json`):
 | --- | --- | --- |
 | `jsonBooleanHighlighting.trueColor` | `"#70bf56"` | Foreground hex color for JSON `true` literals. Set to `""` to disable automatic rule management. |
 | `jsonBooleanHighlighting.falseColor` | `"#f06b73"` | Foreground hex color for JSON `false` literals. Set to `""` to disable automatic rule management. |
+| `jsonBooleanHighlighting.highlightMarkdownInlineCode` | `true` | Highlight Markdown inline code spans containing only `` `true` `` or `` `false` ``. |
 
 ### Per-theme colors (optional)
 
@@ -52,11 +55,17 @@ If you switch between light and dark themes and want different colors for each, 
     "[Ayu Dark Bordered]": {
       "textMateRules": [
         {
-          "scope": "constant.language.boolean.true.json",
+          "scope": [
+            "constant.language.boolean.true.json",
+            "markup.inline.raw.string.markdown.boolean.true"
+          ],
           "settings": { "foreground": "#70bf56" }
         },
         {
-          "scope": "constant.language.boolean.false.json",
+          "scope": [
+            "constant.language.boolean.false.json",
+            "markup.inline.raw.string.markdown.boolean.false"
+          ],
           "settings": { "foreground": "#f06b73" }
         }
       ]
@@ -64,11 +73,17 @@ If you switch between light and dark themes and want different colors for each, 
     "[Ayu Light Bordered]": {
       "textMateRules": [
         {
-          "scope": "constant.language.boolean.true.json",
+          "scope": [
+            "constant.language.boolean.true.json",
+            "markup.inline.raw.string.markdown.boolean.true"
+          ],
           "settings": { "foreground": "#6cbf43" }
         },
         {
-          "scope": "constant.language.boolean.false.json",
+          "scope": [
+            "constant.language.boolean.false.json",
+            "markup.inline.raw.string.markdown.boolean.false"
+          ],
           "settings": { "foreground": "#e65050" }
         }
       ]

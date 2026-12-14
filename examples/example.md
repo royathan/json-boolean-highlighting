@@ -1,6 +1,6 @@
 # API Response Example
 
-Boolean literals are highlighted inside fenced `json` and `jsonc` blocks, while prose like `true` or `false` is untouched.
+Boolean literals are highlighted inside fenced `json` / `jsonc` blocks and inline code like `true` or `false`, while plain prose words (true / false) stay untouched.
 
 ```jsonc
 {

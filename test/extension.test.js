@@ -10,14 +10,39 @@ const {
   TRUE_RULE_NAME,
   FALSE_RULE_NAME,
   TRUE_SCOPE,
-  FALSE_SCOPE
+  FALSE_SCOPE,
+  MARKDOWN_INLINE_TRUE_SCOPE,
+  MARKDOWN_INLINE_FALSE_SCOPE
 } = require('../extension');
 
-test('adds true and false rules when tokenColorCustomizations is empty', () => {
+test('adds true and false rules including markdown inline code by default', () => {
   const { value, changed } = buildUpdatedTokenColorCustomizations(
     undefined,
     '#70bf56',
     '#f06b73'
+  );
+
+  assert.equal(changed, true);
+  assert.deepEqual(value.textMateRules, [
+    {
+      name: TRUE_RULE_NAME,
+      scope: [TRUE_SCOPE, MARKDOWN_INLINE_TRUE_SCOPE],
+      settings: { foreground: '#70bf56' }
+    },
+    {
+      name: FALSE_RULE_NAME,
+      scope: [FALSE_SCOPE, MARKDOWN_INLINE_FALSE_SCOPE],
+      settings: { foreground: '#f06b73' }
+    }
+  ]);
+});
+
+test('omits markdown inline code scopes when highlightMarkdownInlineCode is false', () => {
+  const { value, changed } = buildUpdatedTokenColorCustomizations(
+    undefined,
+    '#70bf56',
+    '#f06b73',
+    false
   );
 
   assert.equal(changed, true);
@@ -87,4 +112,26 @@ test('injection grammar covers standalone JSON and Markdown embedded JSON blocks
     grammar.patterns.map((p) => p.name),
     [TRUE_SCOPE, FALSE_SCOPE]
   );
+});
+
+test('markdown inline grammar matches single-backtick true and false only', () => {
+  const grammarPath = path.join(
+    __dirname,
+    '..',
+    'syntaxes',
+    'markdown-inline-booleans.tmLanguage.json'
+  );
+  const grammar = JSON.parse(fs.readFileSync(grammarPath, 'utf8'));
+
+  assert.match(grammar.injectionSelector, /L:text\.html\.markdown/);
+  const trueRe = new RegExp(grammar.patterns[0].match);
+  const falseRe = new RegExp(grammar.patterns[1].match);
+
+  assert.ok(trueRe.test('returns `true` on success'));
+  assert.equal(trueRe.test('returns true on success'), false);
+  assert.equal(trueRe.test('```true```'), false);
+  assert.ok(falseRe.test('returns `false` on error'));
+  assert.equal(falseRe.test('returns false on error'), false);
+  assert.equal(grammar.patterns[0].captures['2'].name, MARKDOWN_INLINE_TRUE_SCOPE);
+  assert.equal(grammar.patterns[1].captures['2'].name, MARKDOWN_INLINE_FALSE_SCOPE);
 });

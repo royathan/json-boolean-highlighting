@@ -43,6 +43,13 @@
           "source.json.comments.snippets",
           "text.html.markdown"
         ]
+      },
+      {
+        "scopeName": "markdown.inline.booleans.injection",
+        "path": "./syntaxes/markdown-inline-booleans.tmLanguage.json",
+        "injectTo": [
+          "text.html.markdown"
+        ]
       }
     ],
     "configuration": {
@@ -57,6 +64,11 @@
           "type": "string",
           "default": "#f06b73",
           "description": "Foreground color for JSON `false` literals (hex, e.g. `#f06b73`). Set to an empty string to disable and manage manually via `editor.tokenColorCustomizations`."
+        },
+        "jsonBooleanHighlighting.highlightMarkdownInlineCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also highlight Markdown inline code spans containing only `` `true` `` or `` `false` ``."
         }
       }
     }

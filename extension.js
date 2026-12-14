@@ -4,6 +4,8 @@ const TRUE_RULE_NAME = 'json-boolean-highlighting:true';
 const FALSE_RULE_NAME = 'json-boolean-highlighting:false';
 const TRUE_SCOPE = 'constant.language.boolean.true.json';
 const FALSE_SCOPE = 'constant.language.boolean.false.json';
+const MARKDOWN_INLINE_TRUE_SCOPE = 'markup.inline.raw.string.markdown.boolean.true';
+const MARKDOWN_INLINE_FALSE_SCOPE = 'markup.inline.raw.string.markdown.boolean.false';
 
 function normalizeColor(value) {
   if (typeof value !== 'string') {
@@ -12,7 +14,12 @@ function normalizeColor(value) {
   return value.trim();
 }
 
-function buildUpdatedTokenColorCustomizations(existing, trueColor, falseColor) {
+function buildUpdatedTokenColorCustomizations(
+  existing,
+  trueColor,
+  falseColor,
+  highlightMarkdownInlineCode = true
+) {
   const base = existing && typeof existing === 'object' ? { ...existing } : {};
   const existingRules = Array.isArray(base.textMateRules) ? base.textMateRules : [];
 
@@ -24,10 +31,17 @@ function buildUpdatedTokenColorCustomizations(existing, trueColor, falseColor) {
   const normalizedTrue = normalizeColor(trueColor);
   const normalizedFalse = normalizeColor(falseColor);
 
+  const trueScope = highlightMarkdownInlineCode
+    ? [TRUE_SCOPE, MARKDOWN_INLINE_TRUE_SCOPE]
+    : TRUE_SCOPE;
+  const falseScope = highlightMarkdownInlineCode
+    ? [FALSE_SCOPE, MARKDOWN_INLINE_FALSE_SCOPE]
+    : FALSE_SCOPE;
+
   if (normalizedTrue) {
     managedRules.push({
       name: TRUE_RULE_NAME,
-      scope: TRUE_SCOPE,
+      scope: trueScope,
       settings: { foreground: normalizedTrue }
     });
   }
@@ -35,7 +49,7 @@ function buildUpdatedTokenColorCustomizations(existing, trueColor, falseColor) {
   if (normalizedFalse) {
     managedRules.push({
       name: FALSE_RULE_NAME,
-      scope: FALSE_SCOPE,
+      scope: falseScope,
       settings: { foreground: normalizedFalse }
     });
   }
@@ -57,6 +71,7 @@ async function syncColors(vscode) {
   const config = vscode.workspace.getConfiguration('jsonBooleanHighlighting');
   const trueColor = config.get('trueColor', '#70bf56');
   const falseColor = config.get('falseColor', '#f06b73');
+  const highlightMarkdownInlineCode = config.get('highlightMarkdownInlineCode', true);
 
   const editorConfig = vscode.workspace.getConfiguration('editor');
   const inspected = editorConfig.inspect('tokenColorCustomizations');
@@ -65,7 +80,8 @@ async function syncColors(vscode) {
   const { value, changed } = buildUpdatedTokenColorCustomizations(
     currentGlobal,
     trueColor,
-    falseColor
+    falseColor,
+    highlightMarkdownInlineCode
   );
 
   if (changed) {
@@ -99,5 +115,7 @@ module.exports = {
   TRUE_RULE_NAME,
   FALSE_RULE_NAME,
   TRUE_SCOPE,
-  FALSE_SCOPE
+  FALSE_SCOPE,
+  MARKDOWN_INLINE_TRUE_SCOPE,
+  MARKDOWN_INLINE_FALSE_SCOPE
 };
