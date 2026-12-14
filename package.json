@@ -2,7 +2,7 @@
   "name": "json-boolean-highlighting",
   "displayName": "JSON Boolean Highlighting",
   "description": "Highlight true and false with distinct, configurable colors in JSON, JSONC, JSONL, and Markdown JSON code blocks.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "royathan",
   "icon": "images/icon.png",
   "license": "MIT",
