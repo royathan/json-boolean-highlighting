@@ -1,0 +1,68 @@
+{
+  "name": "json-boolean-highlighting",
+  "displayName": "JSON Boolean Highlighting",
+  "description": "Highlight true and false with distinct, configurable colors in JSON, JSONC, JSONL, and Markdown JSON code blocks.",
+  "version": "0.1.0",
+  "publisher": "royathan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/royathan/json-boolean-highlighting"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "json",
+    "jsonc",
+    "jsonl",
+    "markdown",
+    "boolean",
+    "true",
+    "false",
+    "syntax",
+    "highlighting"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "json.booleans.injection",
+        "path": "./syntaxes/json-booleans.tmLanguage.json",
+        "injectTo": [
+          "source.json",
+          "source.json.comments",
+          "source.json.lines",
+          "source.json.comments.snippets",
+          "text.html.markdown"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "JSON Boolean Highlighting",
+      "properties": {
+        "jsonBooleanHighlighting.trueColor": {
+          "type": "string",
+          "default": "#70bf56",
+          "description": "Foreground color for JSON `true` literals (hex, e.g. `#70bf56`). Set to an empty string to disable and manage manually via `editor.tokenColorCustomizations`."
+        },
+        "jsonBooleanHighlighting.falseColor": {
+          "type": "string",
+          "default": "#f06b73",
+          "description": "Foreground color for JSON `false` literals (hex, e.g. `#f06b73`). Set to an empty string to disable and manage manually via `editor.tokenColorCustomizations`."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/extension.test.js",
+    "package": "npx @vscode/vsce package"
+  }
+}

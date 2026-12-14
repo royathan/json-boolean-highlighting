@@ -1,0 +1,13 @@
+{
+  // Boolean values get distinct colors, while strings, keys, and comments stay untouched.
+  "features": {
+    "dark_mode": true,
+    "beta_ui": false,
+    "flags": [true, false, true]
+  },
+  "edge_cases": {
+    "true": false,
+    "false": true,
+    "string_value": "true and false inside a string"
+  }
+}

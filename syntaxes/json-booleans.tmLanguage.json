@@ -1,0 +1,14 @@
+{
+  "scopeName": "json.booleans.injection",
+  "injectionSelector": "L:source.json - (string, comment), L:meta.embedded.block.json - (string, comment), L:meta.embedded.block.jsonc - (string, comment), L:meta.embedded.block.jsonl - (string, comment)",
+  "patterns": [
+    {
+      "match": "\\btrue\\b",
+      "name": "constant.language.boolean.true.json"
+    },
+    {
+      "match": "\\bfalse\\b",
+      "name": "constant.language.boolean.false.json"
+    }
+  ]
+}
