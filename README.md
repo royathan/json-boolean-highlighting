@@ -2,10 +2,13 @@
 
 A lightweight VS Code extension that highlights JSON `true` and `false` literals in distinct, configurable colors—without affecting strings, object keys, comments, or prose.
 
-VS Code's built-in JSON grammar assigns `true`, `false`, and `null` the same TextMate scope (`constant.language.json`), making it impossible to color them differently with settings alone. This extension injects a minimal TextMate grammar that splits them into:
+### Standalone `.json` / `.jsonc` files
 
-- `constant.language.boolean.true.json`
-- `constant.language.boolean.false.json`
+![Standalone JSONC example](./images/jsonc-example.png)
+
+### Markdown fenced JSON / JSONC blocks & inline code
+
+![Markdown fenced JSONC and inline code example](./images/markdown-example.png)
 
 ## Where it works
 
@@ -15,15 +18,7 @@ Works out of the box in both **standalone files** and **Markdown**:
 - Markdown fenced ```` ```json ````, ```` ```jsonc ````, and ```` ```jsonl ```` code blocks
 - Markdown inline code spans containing `` `true` `` or `` `false` `` (enabled by default; toggleable via `jsonBooleanHighlighting.highlightMarkdownInlineCode`), while plain prose words stay untouched
 
-## Screenshots
-
-### Standalone `.json` / `.jsonc` files
-
-![Standalone JSONC example](./images/jsonc-example.png)
-
-### Markdown fenced JSON / JSONC blocks & inline code
-
-![Markdown fenced JSONC and inline code example](./images/markdown-example.png)
+VS Code's built-in JSON grammar assigns `true`, `false`, and `null` the same TextMate scope (`constant.language.json`), making it impossible to color them differently with settings alone. This extension injects a minimal TextMate grammar that splits them into `constant.language.boolean.true.json` and `constant.language.boolean.false.json`.
 
 ## Configuration
 
